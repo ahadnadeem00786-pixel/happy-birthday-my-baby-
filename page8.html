@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Virtual Hug 🤗💖</title>
+<link rel="stylesheet" href="style.css">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+body {background:#0b0006;color:#ffb3d9;font-family:'Press Start 2P',monospace; display:flex; flex-direction:column; align-items:center; justify-content:center; min-height:100vh; padding:20px; overflow:hidden;}
+h1{text-align:center;color:#ff8fc7;text-shadow:0 0 10px #ff2f92;margin-bottom:25px;font-size:14px;}
+.card{background:rgba(255,255,255,0.05); border-radius:15px;padding:25px;max-width:420px;width:100%;text-align:center;box-shadow:0 0 20px #ff2f92;animation:fadeIn 1.2s ease forwards;}
+#hugArea{font-size:6rem;cursor:pointer;margin:20px auto;display:flex;justify-content:center;align-items:center;transition:transform 0.2s;}
+#hugArea:hover{transform:scale(1.1);}
+.falling{position:absolute;font-size:1.5rem;animation:fall 2s linear forwards;}
+@keyframes fall{0%{transform:translateY(-50px) scale(1);opacity:1;}100%{transform:translateY(600px) scale(1.5);opacity:0;}}
+@keyframes fadeIn{from{opacity:0; transform:translateY(20px);} to{opacity:1; transform:translateY(0);}}
+.navigation{display:flex; justify-content:space-between; width:100%; max-width:420px; margin-top:25px;}
+.nav-btn{padding:12px 22px; font-size:0.8rem; border:none; border-radius:20px; background:linear-gradient(135deg,#ff69b4,#ffb3d9); color:white; font-weight:bold; cursor:pointer; box-shadow:0 0 12px #ff2f92; transition:0.2s; white-space:nowrap;}
+.nav-btn:hover{transform:scale(1.05); box-shadow:0 0 18px #ff2f92;}
+</style>
+</head>
+<body>
+
+<h1>Virtual Hug for Mimi 💖</h1>
+<div class="card">
+  <div id="hugArea">🤗</div>
+  <div>Click the hug to feel my love 💕🎀💋</div>
+</div>
+
+<div class="navigation">
+  <button class="nav-btn" onclick="window.location.href='page7.html'">Go back? 🎀</button>
+  <button class="nav-btn" onclick="window.location.href='page9.html'">Move forward my Love 🎀</button>
+</div>
+
+<script>
+const hugArea=document.getElementById('hugArea');
+function createFallingEmoji(){
+  const emojis=['❤️','💋','🎀','💗'];
+  const emoji=document.createElement('div');
+  emoji.className='falling';
+  emoji.style.left=Math.random()*window.innerWidth+'px';
+  emoji.style.fontSize=(Math.random()*24+16)+'px';
+  emoji.textContent=emojis[Math.floor(Math.random()*emojis.length)];
+  document.body.appendChild(emoji);
+  setTimeout(()=>document.body.removeChild(emoji),2500);
+}
+hugArea.addEventListener('click',()=>{
+  for(let i=0;i<30;i++){setTimeout(createFallingEmoji,i*100);}
+});
+</script>
+
+</body>
+</html>

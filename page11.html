@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Forever Us 🎆❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="style.css">
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+body{
+  background:#0b0006;
+  color:#ffb3d9;
+  font-family:'Press Start 2P', monospace;
+  margin:0;
+  overflow:hidden;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  height:100vh;
+  text-align:center;
+}
+
+/* Fireworks */
+.firework{
+  position:absolute;
+  width:6px;
+  height:6px;
+  background:#ff69b4;
+  border-radius:50%;
+  animation:explode 1.5s ease-out forwards;
+}
+
+@keyframes explode{
+  0%{transform:scale(1);opacity:1;}
+  100%{transform:scale(25);opacity:0;}
+}
+
+/* Heartbeat + names */
+.heart-box{
+  position:relative;
+  z-index:5;
+  margin-bottom:25px;
+  animation:fadeIn 3s ease forwards;
+}
+
+.big-heart{
+  font-size:52px;
+  animation:heartbeat 1.5s infinite;
+  filter:drop-shadow(0 0 18px #ff2f92);
+}
+
+.names{
+  margin-top:10px;
+  font-size:10px;
+  color:#ffd6e8;
+  text-shadow:0 0 8px #ff2f92;
+  animation:glowUp 6s infinite alternate;
+}
+
+.mini-heart{
+  display:inline-block;
+  margin:0 4px;
+  animation:heartbeat 1.5s infinite;
+  filter:drop-shadow(0 0 8px #ff2f92);
+}
+
+.forever{
+  font-size:8px;
+  margin-top:6px;
+  color:#ff8fc7;
+}
+
+/* Final message box */
+.final-box{
+  position:relative;
+  z-index:5;
+  background:rgba(255,255,255,0.05);
+  padding:28px;
+  border-radius:18px;
+  box-shadow:0 0 25px #ff2f92;
+  max-width:420px;
+  animation:fadeIn 2s ease forwards;
+}
+
+.final-box p{
+  font-size:9px;
+  line-height:1.8;
+  margin-bottom:18px;
+}
+
+#nextYearMsg{
+  display:none;
+  font-size:9px;
+  color:#ffd6e8;
+  text-shadow:0 0 12px #ff2f92;
+  animation:fadeIn 2s ease forwards;
+  margin-bottom:18px;
+}
+
+.restart-btn{
+  padding:14px 26px;
+  border:none;
+  border-radius:25px;
+  background:linear-gradient(135deg,#ff69b4,#ffd6e8);
+  color:white;
+  font-size:0.8rem;
+  font-weight:bold;
+  cursor:pointer;
+  box-shadow:0 0 15px #ff2f92;
+  transition:0.25s;
+}
+
+.restart-btn:hover{
+  transform:scale(1.08);
+  box-shadow:0 0 25px #ff2f92;
+}
+
+/* Animations */
+@keyframes heartbeat{
+  0%{transform:scale(1);}
+  25%{transform:scale(1.2);}
+  40%{transform:scale(1);}
+  60%{transform:scale(1.25);}
+  100%{transform:scale(1);}
+}
+
+@keyframes glowUp{
+  from{
+    text-shadow:0 0 6px #ff2f92;
+    opacity:0.85;
+  }
+  to{
+    text-shadow:0 0 18px #ff69b4, 0 0 30px #ff2f92;
+    opacity:1;
+  }
+}
+
+@keyframes fadeIn{
+  from{opacity:0; transform:translateY(20px);}
+  to{opacity:1; transform:translateY(0);}
+}
+</style>
+</head>
+
+<body>
+
+<!-- Heart + Names -->
+<div class="heart-box">
+  <div class="big-heart">❤️</div>
+  <div class="names">
+    Ahad<span class="mini-heart">💗</span>Maira
+  </div>
+  <div class="forever">Forever & Always</div>
+</div>
+
+<!-- Final message -->
+<div class="final-box">
+  <p>
+    This little journey ends here 🎆<br>
+    but my heart will always beat for you ❤️<br><br>
+    Come back next year, my baby 🎀<br>
+    I’ll be waiting… always 💕
+  </p>
+
+  <p id="nextYearMsg">
+    See you next year, my baby 🎀
+  </p>
+
+  <button class="restart-btn" onclick="window.location.href='index.html'">
+    Start all over again 💖
+  </button>
+</div>
+
+<script>
+// Fireworks
+function createFirework(){
+  const firework = document.createElement('div');
+  firework.className = 'firework';
+  firework.style.left = Math.random() * window.innerWidth + 'px';
+  firework.style.top = Math.random() * window.innerHeight + 'px';
+  firework.style.background =
+    ['#ff69b4','#ff2f92','#ffd6e8'][Math.floor(Math.random()*3)];
+  document.body.appendChild(firework);
+
+  setTimeout(()=>firework.remove(),1500);
+}
+
+setInterval(createFirework, 300);
+
+// Show final text after 10 seconds
+setTimeout(()=>{
+  document.getElementById('nextYearMsg').style.display = 'block';
+}, 10000);
+</script>
+
+</body>
+</html>

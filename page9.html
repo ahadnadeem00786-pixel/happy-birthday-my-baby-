@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Virtual Cake 🎂💖</title>
+<link rel="stylesheet" href="style.css">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+body {background:#0b0006;color:#ffb3d9;font-family:'Press Start 2P', monospace; display:flex; flex-direction:column; align-items:center; justify-content:center; min-height:100vh; padding:20px; overflow:hidden;}
+
+h1{color:#ff8fc7;text-shadow:0 0 10px #ff2f92;text-align:center;margin-bottom:25px;font-size:14px;}
+
+.card{background: rgba(255,255,255,0.05); border-radius:15px; padding:25px; max-width:420px; width:100%; text-align:center; box-shadow:0 0 20px #ff2f92; animation:fadeIn 1.2s ease forwards;}
+
+#cake{font-size:8rem; cursor:pointer; margin:20px auto; transition:transform 0.2s;}
+#cake:hover{transform:scale(1.2);}
+#message{font-size:9px; margin-top:15px; min-height:40px;}
+
+.heart{position:absolute;font-size:2rem;opacity:0.8;animation:floatUp 1.5s ease-out forwards;}
+
+@keyframes floatUp{0%{transform:translateY(0) scale(1); opacity:1;}100%{transform:translateY(-200px) scale(1.5); opacity:0;}}
+@keyframes fadeIn{from{opacity:0; transform:translateY(20px);}to{opacity:1; transform:translateY(0);}}
+
+.navigation {display:flex; justify-content:space-between; width:100%; max-width:420px; margin-top:25px;}
+.nav-btn {padding:12px 22px; font-size:0.8rem; border:none; border-radius:20px; background:linear-gradient(135deg,#ff69b4,#ffb3d9); color:white; font-weight:bold; cursor:pointer; box-shadow:0 0 12px #ff2f92; transition:0.2s; white-space:nowrap;}
+.nav-btn:hover {transform:scale(1.05); box-shadow:0 0 18px #ff2f92;}
+</style>
+</head>
+<body>
+
+<h1>🎂 Make a Wish, Mimi! 💖</h1>
+<div class="card">
+  <div id="cake">🎂</div>
+  <div id="message">Click the cake to blow the candle!</div>
+</div>
+
+<div class="navigation">
+  <button class="nav-btn" onclick="window.location.href='page8.html'">Go back? 🎀</button>
+  <button class="nav-btn" id="nextBtn" style="display:none;">Move forward my Love 🎀</button>
+</div>
+
+<script>
+const cake=document.getElementById('cake');
+const message=document.getElementById('message');
+const nextBtn=document.getElementById('nextBtn');
+
+cake.addEventListener('click',()=>{
+  message.textContent="Yay! Candle blown 🎉💖";
+  for(let i=0;i<20;i++){
+    const heart=document.createElement('div');
+    heart.className='heart';
+    heart.style.left=Math.random()*window.innerWidth+'px';
+    heart.style.top=Math.random()*window.innerHeight/2+'px';
+    heart.textContent='❤️';
+    document.body.appendChild(heart);
+    setTimeout(()=>document.body.removeChild(heart),1500);
+  }
+  nextBtn.style.display='inline-block';
+});
+
+nextBtn.addEventListener('click',()=>{window.location.href="page10.html"});
+</script>
+</body>
+</html>
